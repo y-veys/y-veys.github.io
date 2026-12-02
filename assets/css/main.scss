@@ -1,0 +1,94 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{ site.max_width | default:  "930px" }}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* ---------------------------------------------------------------------------
+ * Local overrides (this file shadows the al_folio_core copy of main.scss).
+ * Light mode: the blue from the resume (RGB 0,112,158) instead of purple.
+ * ------------------------------------------------------------------------- */
+:root {
+  --global-theme-color: #00709e;
+  --global-hover-color: #00709e;
+}
+
+/* Publication and project previews: the image column takes a quarter of the
+ * row (Bootstrap's default is two-twelfths; benrossano.com uses a third). */
+.publications ol.bibliography li > .row > .abbr {
+  flex: 0 0 30%;
+  max-width: 30%;
+}
+.publications ol.bibliography li > .row > div:not(.abbr) {
+  flex: 1 1 0%;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+.publications ol.bibliography li .preview {
+  display: block;
+  width: 100%;
+}
+.publications ol.bibliography li .abbr figure,
+.publications ol.bibliography li .abbr picture,
+.publications ol.bibliography li .abbr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .publications ol.bibliography li > .row > .abbr {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* Single-page layout: section headings on the home page get room above them
+ * so the fixed navbar does not cover them when a nav link jumps to the anchor. */
+.section-anchor {
+  scroll-margin-top: 4.5rem;
+  margin-top: 2.5rem;
+}
+
+
+/* Research / project entries (efahnestock.github.io style) */
+.projects-list .entry-year { font-size: 0.8rem; color: var(--global-text-color-light); }
+.publications.projects-list ol.bibliography li .author em { font-style: normal; font-weight: 600; text-decoration: none; border-bottom: 0 !important; }
+.projects-list .summary { margin-top: 0.3rem; }
+.section-anchor { display: flex; justify-content: space-between; align-items: baseline; }
+.section-anchor .all-pubs { font-size: 0.9rem; font-weight: normal; }
+
+.section-anchor .section-note { font-size: 0.85rem; font-weight: normal; color: var(--global-text-color-light); }
+
+/* Home page: larger bio text and subtitle */
+.post .clearfix > p { font-size: 1.1rem; line-height: 1.65; }
+.post-header .desc { font-size: 1.1rem; }

@@ -1,0 +1,59 @@
+{% comment %}
+  Entries from _projects/ in the style of efahnestock.github.io: image on the left; year, title,
+  authors, venue, one-line summary and link buttons on the right.
+  Usage: {% include projects_list.liquid group="research" %}  (or group="projects")
+  No individual pages: titles are plain text and all links come from `links`.
+{% endcomment %}
+{% assign entries = site.projects | where: "group", include.group %}
+<div class="publications projects-list">
+  <ol class="bibliography">
+    {% for project in entries %}
+      {% assign href = nil %}
+      <li>
+        <div class="row">
+          <div class="col col-sm-2 abbr">
+            {% if project.video %}
+              {% if href %}<a href="{{ href }}">{% endif %}
+                <video class="preview z-depth-1 rounded" autoplay loop muted playsinline preload="auto"{% if project.img %} poster="{{ project.img | relative_url }}"{% endif %}>
+                  <source src="{{ project.video | relative_url }}" type="video/mp4">
+                </video>
+              {% if href %}</a>{% endif %}
+            {% elsif project.img %}
+              {% if href %}<a href="{{ href }}">{% endif %}
+                {% include figure.liquid loading="eager" path=project.img sizes="300px" class="preview z-depth-1 rounded" alt=project.title %}
+              {% if href %}</a>{% endif %}
+            {% endif %}
+          </div>
+          <div class="col-sm-8">
+            {% if project.year %}<div class="entry-year">{{ project.year }}</div>{% endif %}
+            <div class="title">{% if href %}<a href="{{ href }}">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</div>
+            {% if project.authors %}<div class="author">{{ project.authors | replace: "Y. Veys", "<em>Y. Veys</em>" | replace: "Yasmin Veys", "<em>Yasmin Veys</em>" }}</div>{% endif %}
+            {% if project.venue %}<div class="periodical"><em>{{ project.venue }}</em></div>{% endif %}
+            <div class="summary">{{ project.description }}</div>
+            {% if project.links %}
+              <div class="links">
+                {% for l in project.links %}
+                  {% if l.url %}<a href="{{ l.url }}" class="btn btn-sm z-depth-0" role="button">{{ l.text }}</a>{% else %}<span class="btn btn-sm z-depth-0 disabled">{{ l.text }}</span>{% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+
+<script>
+  // Keep the inline preview clips looping: restart any that end or get paused by the
+  // browser (for example when the tab was in the background), and resume on return.
+  (function () {
+    var clips = document.querySelectorAll("video.preview");
+    function play(v) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+    clips.forEach(function (v) {
+      v.addEventListener("ended", function () { v.currentTime = 0; play(v); });
+      v.addEventListener("pause", function () { if (!v.ended && !document.hidden) { setTimeout(function () { play(v); }, 200); } });
+    });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { clips.forEach(play); } });
+  })();
+</script>

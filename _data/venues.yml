@@ -1,0 +1,12 @@
+"ICRA":
+  url: https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra
+  color: "#1f5fa8"
+"ISER":
+  url: https://iser2025.org/
+  color: "#2a7f62"
+"Workshop":
+  color: "#8a6d3b"
+"Preprint":
+  color: "#777777"
+"Thesis":
+  color: "#555555"
